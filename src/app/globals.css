@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #0e0e10;
+  --paper: #f2ede3;
+  --verdict: #ff4b1f;
+  --proof: #2fbf71;
+  --ledger: #3b5bff;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-verdict: var(--verdict);
+  --color-proof: var(--proof);
+  --color-ledger: var(--ledger);
+  --font-display: "Clash Display", sans-serif;
+  --font-sans: "Satoshi", sans-serif;
+  --font-mono: var(--font-jetbrains-mono), monospace;
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: "Satoshi", -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: "Clash Display", sans-serif;
+}
+
+.font-mono-ledger {
+  font-family: var(--font-jetbrains-mono), monospace;
+}
+
+/* Tactile paper grain + subtle editorial grid */
+.paper-grain {
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(rgba(14, 14, 16, 0.055) 1px, transparent 0),
+    linear-gradient(to right, rgba(14, 14, 16, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(14, 14, 16, 0.03) 1px, transparent 1px);
+  background-size: 20px 20px, 80px 80px, 80px 80px;
+}
+
+/* Physical rubber stamp */
+.rubber-stamp {
+  border: 2.5px solid var(--verdict);
+  color: var(--verdict);
+  transform: rotate(-4deg);
+  box-shadow: inset 0 0 0 1px rgba(255, 75, 31, 0.25);
+  animation: stampPulse 3.6s ease-in-out infinite;
+}
+
+@keyframes stampPulse {
+  0%,
+  100% {
+    transform: rotate(-4deg) scale(1);
+  }
+  50% {
+    transform: rotate(-3deg) scale(1.03);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
